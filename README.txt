@@ -1,37 +1,44 @@
-BUSINESS OS v6 — ALL-IN-ONE LOCAL-FIRST MVP
-============================================
-Included modules:
-- Overview dashboard and existing tools
-- AI Business Assistant (rule/template based; not a live AI model)
-- AI Marketing Studio: 7-day campaign planner and content pack
-- AI Website Studio: multi-page website blueprint generator
-- Business Productivity: tasks, notes, invoice and quotation entry points
-- AI CRM Assistant: customer records, status and follow-up drafts
-- Business Analytics and Owner Analytics charts
-- About, Contact and Feedback pages
-- Export workspace JSON and customer CSV
-- Existing responsive design, language/theme features
+BUSINESS OS v7.2 — AGENCY EDITION
+=================================
+
+FILES
+- index.html / style.css / script.js: existing Business OS workspace (updated)
+- agency.html / agency.css / agency.js: new public website for your website-development agency
+
+V7.2 PUBLIC AGENCY WEBSITE
+- Professional agency landing page with responsive mobile layout
+- Services: business website, portfolio, landing page and online store
+- Editable starting-price packages and scope notes
+- Four illustrative website UI sample previews (not claimed as completed client work)
+- Customer/project statistics placeholders for you to fill later
+- Genuine testimonial placeholder; add customer feedback only with permission
+- Detailed service terms, payment, revisions, timeline, domain/hosting, refund, maintenance, handover and privacy notes
+- FAQ and customer project enquiry form that prepares a WhatsApp message
+- Link from the workspace sidebar: Public Agency Website
+
+AI TOOL CLEANUP
+- Removed unused AI Email Writer and Product Description Generator from the visible tool catalogue
+- Kept the useful Business Assistant, Caption Generator, Invoice Generator and Website Content tool entry
+- Kept Marketing Studio and AI Website Studio business workflows
+- AI content features in this local build use templates/rules unless you separately connect a real AI backend
+
+EXISTING WORKSPACE PRESERVED
+- Overview, projects, Marketing Studio, documents, CRM, analytics, client website insights, Website Studio, productivity, owner analytics, integrations and settings remain in the project.
+- Existing localStorage key and saved workspace records are unchanged.
 
 INSTALL ON ANDROID / ACODE
-1. Extract the ZIP.
-2. Keep index.html, style.css and script.js together in one folder.
-3. Open index.html in Acode and use Preview.
+1. Extract the ZIP into one folder.
+2. Keep all six files together.
+3. Open index.html in Acode Preview to use the Business OS.
+4. Open agency.html in Acode Preview to view the public agency website.
+5. Upload the complete folder contents to your GitHub repository to publish both pages.
 
-IMPORTANT LIMITATIONS — READ BEFORE PUBLIC LAUNCH
-This is a local-first frontend MVP. Records are saved in the current browser/device
-(localStorage). They are NOT shared across customers, devices, or your owner account.
-The Owner Analytics page only analyzes records in the same browser.
-There is no secure login, server database, multi-user permissions, server-side admin
-role, email delivery, payment processing, live AI model, or automatic backups yet.
-Do not collect sensitive customer data or promise confidentiality for this demo.
-Before public multi-user use, implement server authentication, role-based access,
-database row-level security, server-side validation, rate limits, backups, privacy
-policy, terms, data deletion/export and HTTPS. Keep all secret API keys server-side.
-Built-in "AI" content is generated from deterministic templates and playbooks, not
-from a generative AI model. Marketing copy is a draft; no sales or 5x growth result
-is guaranteed. Use genuine testimonials only with customer permission.
+CUSTOMISE BEFORE PUBLIC LAUNCH
+- Replace YOUR AGENCY / YOURAGENCY branding with your final business name.
+- Update starting prices, packages, contact details and business policies.
+- Add only real customer counts, completed projects and genuine testimonials.
+- Set your WhatsApp business number if you want enquiries to open a specific business chat; the current form opens WhatsApp's share/contact selection with the prepared message.
+- Review legal terms and refund policy for your actual service model.
 
-V7 ANALYTICS ADDITIONS
-- Professional responsive horizontal graphic bars for owner and workspace analytics.
-- Client Website Insights page: manually record verified monthly visits, enquiries and WhatsApp clicks per client; view totals, trends and table.
-- Do not represent manually entered metrics as automatically tracked website analytics.
+IMPORTANT LIMITATIONS
+This remains a local-first frontend MVP. Workspace records are stored in this browser/device and are not shared across devices or customers. There is no secure login, shared server database, payment processing, or automatic backup in this package. Do not collect sensitive customer data until a secure backend and privacy controls are implemented.

@@ -56,11 +56,19 @@ const translations = {
   }
 };
 let currentLanguage = "en";
+function updateGreeting() {
+  const hour = new Date().getHours();
+  const key = hour >= 5 && hour < 12 ? "morning" : hour >= 12 && hour < 17 ? "afternoon" : hour >= 17 && hour < 21 ? "evening" : "night";
+  const greetings = {en:{morning:"Good morning,",afternoon:"Good afternoon,",evening:"Good evening,",night:"Good evening,"},hi:{morning:"सुप्रभात,",afternoon:"नमस्कार,",evening:"शुभ संध्या,",night:"नमस्कार,"}};
+  const el=document.querySelector("[data-greeting]"); if(el) el.textContent=greetings[currentLanguage][key];
+}
+updateGreeting();
 
 function changeLanguage() {
   currentLanguage = currentLanguage === "en" ? "hi" : "en";
   document.documentElement.lang = currentLanguage;
   $("#languageToggle").textContent = currentLanguage.toUpperCase();
+  updateGreeting();
   $$("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
     if (translations[currentLanguage][key]) el.innerHTML = translations[currentLanguage][key];
@@ -330,9 +338,26 @@ $("#newProjectButton").onclick=()=>{const name=prompt("Project name?");if(!name?
  const pageContent=$('#pageContent');
  Object.entries(pages).forEach(([id,content])=>{const sec=document.createElement('section');sec.className='bos-module';sec.id='bos-'+id;sec.innerHTML=content;pageContent.append(sec)});
  const original=[...pageContent.children].find(x=>x.classList.contains('welcome-row'))?.parentElement;
- function show(id){const modules=pageContent.querySelectorAll('.bos-module');modules.forEach(x=>x.classList.toggle('active',x.id==='bos-'+id));const isHome=id==='overview'||!pages[id];pageContent.querySelectorAll(':scope > :not(.bos-module)').forEach(x=>x.style.display=isHome?'':'none');if(isHome)modules.forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.page===id));const crumb=$('#breadcrumbCurrent');if(crumb)crumb.textContent=id.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase());if(pages[id])render(id);location.hash=id==='overview'?'overview':id;}
- document.addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(a){e.preventDefault();show(a.dataset.page)}});
- window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(pages[id])show(id)});
+ function show(id){
+   const modules=pageContent.querySelectorAll('.bos-module');
+   const isOverviewSection=id==='ai-tools'||id==='assistant';
+   const isHome=id==='overview'||isOverviewSection||!pages[id];
+   modules.forEach(x=>x.classList.toggle('active',x.id==='bos-'+id));
+   pageContent.querySelectorAll(':scope > :not(.bos-module)').forEach(x=>x.style.display=isHome?'':'none');
+   if(isHome) modules.forEach(x=>x.classList.remove('active'));
+   document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+   const crumb=$('#breadcrumbCurrent');
+   if(crumb) crumb.textContent=id.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase());
+   if(pages[id]) render(id);
+   if(window.innerWidth<=900) document.querySelector('#sidebar')?.classList.remove('open');
+   if(id==='ai-tools'||id==='assistant'){
+     const target=document.getElementById(id);
+     if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);
+   } else if(id==='overview') window.scrollTo({top:0,behavior:'smooth'});
+   if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+ }
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-page]');if(a){e.preventDefault();show(a.dataset.page);}});
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id==='overview'||id==='ai-tools'||id==='assistant'||pages[id])show(id)});
  function addActivity(type,detail){data.activities.unshift({type,detail,date:new Date().toISOString()});data.usage.unshift({type,date:new Date().toISOString()});save()}
  function form(id,fn){const el=$('#'+id);if(el)el.addEventListener('submit',e=>{e.preventDefault();fn(Object.fromEntries(new FormData(el).entries()),el);el.reset()})}
  form('campaignForm',(d)=>{$('#campaignResult').textContent=`7-DAY CAMPAIGN · ${d.business}\nGoal: ${d.goal} | Audience: ${d.audience} | Channel: ${d.channel}\n\nMON: Publish a clear introduction and customer benefit.\nTUE: Share one product/service feature with a real photo.\nWED: Answer a common customer question.\nTHU: Share a useful tip or short demonstration.\nFRI: Publish an offer with clear terms and expiry.\nSAT: Reply to enquiries and follow up with interested people.\nSUN: Review enquiries, conversions and feedback; plan next week.\n\nTrack: reach, enquiries, qualified leads and sales. Results are not guaranteed.`;addActivity('Marketing plan',d.business)});

@@ -28,7 +28,7 @@
       <nav class="side-nav" aria-label="Main navigation">
         <p class="nav-label" data-i18n="workspace">WORKSPACE</p>
         <a class="nav-link active" href="#overview" data-page="overview"><span class="nav-icon">▦</span><span data-i18n="overview">Overview</span></a>
-        <a class="nav-link" href="#ai-tools" data-page="ai-tools"><span class="nav-icon">✧</span><span data-i18n="aiTools">AI tools</span><span class="nav-count">10</span></a>
+        <a class="nav-link" href="#ai-tools" data-page="ai-tools"><span class="nav-icon">✧</span><span data-i18n="aiTools">AI tools</span><span class="nav-count">4</span></a>
         <a class="nav-link" href="#assistant" data-page="assistant"><span class="nav-icon">◉</span><span data-i18n="assistant">AI assistant</span></a>
         <a class="nav-link" href="#projects" data-page="projects"><span class="nav-icon">▤</span><span data-i18n="projects">My projects</span></a>
 
@@ -42,6 +42,7 @@
         <a class="nav-link" href="#productivity" data-page="productivity"><span class="nav-icon">▧</span><span>Productivity Tools</span></a>
         <a class="nav-link" href="#admin" data-page="admin"><span class="nav-icon">◈</span><span>Owner Analytics</span></a>
         <a class="nav-link" href="#about" data-page="about"><span class="nav-icon">ⓘ</span><span>About / Contact</span></a>
+        <a class="nav-link agency-nav-link" href="agency.html" target="_blank" rel="noopener"><span class="nav-icon">↗</span><span>Public Agency Website</span></a>
 
         <p class="nav-label nav-spaced" data-i18n="manage">MANAGE</p>
         <a class="nav-link" href="#integrations" data-page="integrations"><span class="nav-icon">⌘</span><span data-i18n="integrations">Integrations</span></a>
@@ -82,7 +83,7 @@
         <section class="welcome-row">
           <div>
             <div class="eyebrow"><span class="live-dot"></span><span data-i18n="workspaceReady">YOUR WORKSPACE IS READY</span></div>
-            <h1><span data-i18n="goodMorning">Good morning,</span> <em data-i18n="creator">creator.</em></h1>
+            <h1><span data-greeting>Good morning,</span> <em data-i18n="creator">creator.</em></h1>
             <p class="welcome-subtitle" data-i18n="welcomeSub">A clearer view of your work. A smarter way to move forward.</p>
           </div>
           <div class="welcome-actions">
@@ -98,7 +99,7 @@
             <h2 data-i18n="heroTitle">Make room for<br><span>your next big idea.</span></h2>
             <p data-i18n="heroText">Create content, organise your business and turn everyday tasks into focused progress — all from one workspace.</p>
             <div class="hero-buttons">
-              <a class="button button-white" href="#ai-tools" data-i18n="exploreTools">Explore AI tools <span>↗</span></a>
+              <a class="button button-white" href="#ai-tools" data-i18n="exploreTools">Explore useful tools <span>↗</span></a>
               <a class="hero-text-link" href="#assistant" data-i18n="meetAssistant">Meet your AI assistant →</a>
             </div>
           </div>
@@ -119,7 +120,7 @@
           </article>
           <article class="stat-card">
             <div class="stat-top"><span data-i18n="toolsAvailable">Tools available</span><span class="stat-icon blue">✧</span></div>
-            <div class="stat-value">10 <small class="stat-neutral">AI tools</small></div>
+            <div class="stat-value">4 <small class="stat-neutral">useful tools</small></div>
             <div class="stat-foot"><span class="status-dot"></span><span data-i18n="readyToExplore">Ready to explore</span></div>
           </article>
           <article class="stat-card">
@@ -142,21 +143,19 @@
             </div>
             <div class="quick-grid">
               <button class="quick-card" data-open-tool="AI Business Assistant"><span class="quick-icon q-purple">✧</span><strong data-i18n="askAI">Ask AI anything</strong><small data-i18n="askAIDesc">Think through your next move</small><span class="quick-arrow">↗</span></button>
-              <button class="quick-card" data-open-tool="AI Caption Generator"><span class="quick-icon q-orange">✎</span><strong data-i18n="writeCaption">Write a caption</strong><small data-i18n="captionDesc">Find the right words faster</small><span class="quick-arrow">↗</span></button>
+              <button class="quick-card" data-open-tool="AI Business Assistant"><span class="quick-icon q-orange">✧</span><strong>Ask Business Assistant</strong><small>Plan your next business step</small><span class="quick-arrow">↗</span></button>
               <button class="quick-card" data-open-tool="Invoice Generator"><span class="quick-icon q-blue">▧</span><strong data-i18n="createInvoice">Create an invoice</strong><small data-i18n="invoiceDesc">Prepare a business document</small><span class="quick-arrow">↗</span></button>
-              <button class="quick-card" data-open-tool="AI Website Content Generator"><span class="quick-icon q-green">▣</span><strong data-i18n="buildWebsite">Build a website</strong><small data-i18n="websiteDesc">Start with a clear structure</small><span class="quick-arrow">↗</span></button>
+              <a class="quick-card" href="#marketing" data-page="marketing"><span class="quick-icon q-green">↗</span><strong>Open Marketing Studio</strong><small>Create campaigns and content</small><span class="quick-arrow">↗</span></a>
             </div>
 
             <div class="section-heading tools-heading" id="ai-tools">
-              <div><div class="eyebrow muted-eyebrow" data-i18n="yourToolkit">YOUR TOOLKIT</div><h3 data-i18n="popularTools">Explore AI tools</h3></div>
+              <div><div class="eyebrow muted-eyebrow" data-i18n="yourToolkit">YOUR TOOLKIT</div><h3 data-i18n="popularTools">Explore useful tools</h3></div>
               <div class="tool-filters"><button class="filter-chip active" data-filter="all" data-i18n="allTools">All tools</button><button class="filter-chip" data-filter="writing" data-i18n="writing">Writing</button><button class="filter-chip" data-filter="business" data-i18n="businessTools">Business</button></div>
             </div>
             <div class="tools-grid" id="toolsGrid">
               <article class="tool-card" data-category="business" data-name="AI Business Assistant"><div class="tool-card-top"><span class="tool-icon t-purple">✧</span><span class="tool-tag">AI ASSISTANT</span></div><h4>AI Business Assistant</h4><p>Get ideas, plan your next steps and think through business challenges.</p><button class="tool-launch" data-open-tool="AI Business Assistant">Open assistant <span>→</span></button></article>
               <article class="tool-card" data-category="writing" data-name="AI Caption Generator"><div class="tool-card-top"><span class="tool-icon t-orange">✎</span><span class="tool-tag">CONTENT</span></div><h4>AI Caption Generator</h4><p>Create engaging social captions for your brand and audience.</p><button class="tool-launch" data-open-tool="AI Caption Generator">Create captions <span>→</span></button></article>
-              <article class="tool-card" data-category="writing" data-name="AI Email Writer"><div class="tool-card-top"><span class="tool-icon t-blue">✉</span><span class="tool-tag">WRITING</span></div><h4>AI Email Writer</h4><p>Turn a few notes into clear, professional email drafts.</p><button class="tool-launch" data-open-tool="AI Email Writer">Write an email <span>→</span></button></article>
               <article class="tool-card" data-category="business" data-name="Invoice Generator"><div class="tool-card-top"><span class="tool-icon t-green">▧</span><span class="tool-tag">DOCUMENTS</span></div><h4>Invoice Generator</h4><p>Prepare clean invoice drafts with your business details.</p><button class="tool-launch" data-open-tool="Invoice Generator">Create invoice <span>→</span></button></article>
-              <article class="tool-card" data-category="writing" data-name="AI Product Description Generator"><div class="tool-card-top"><span class="tool-icon t-pink">◇</span><span class="tool-tag">E-COMMERCE</span></div><h4>Product Description</h4><p>Describe product benefits in a customer-friendly way.</p><button class="tool-launch" data-open-tool="AI Product Description Generator">Write description <span>→</span></button></article>
               <article class="tool-card" data-category="business" data-name="AI Website Content Generator"><div class="tool-card-top"><span class="tool-icon t-indigo">▣</span><span class="tool-tag">WEBSITE</span></div><h4>Website Content Studio</h4><p>Plan page sections and draft content for your website.</p><button class="tool-launch" data-open-tool="AI Website Content Generator">Start writing <span>→</span></button></article>
             </div>
 
